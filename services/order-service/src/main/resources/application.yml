@@ -1,0 +1,31 @@
+server:
+    port: 8000
+
+spring:
+    datasource:
+        url: jdbc:postgresql://localhost:5432/orders
+        username: app
+        password: app
+    jdbc:
+        hibernate:
+            ddl-auto: update
+        open-in-view: false
+        properties:
+            hibernate.jdb.time_zone: UTC
+    kafka:
+        bootstrap-servers: localhost:9092
+        producer:
+            key-serializer: org.apache.kafka.common.serialization.StringSerializer
+            value-serializer: org.apache.kafka.common.serialization.StringSerializer
+        properties:
+            max.request.size: 1048576
+
+    application:
+        name: order-service
+
+app:
+    topics:
+        orderCreated: order.created
+    outbox:
+        publish-batch-size: 100
+        poll-ms: 1000
